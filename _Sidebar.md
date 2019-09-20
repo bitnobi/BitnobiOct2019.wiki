@@ -1,5 +1,5 @@
 * [[Release Notes|Release Notes]]
 * [[License]]
-* [[Deploying Bitnobi]]
+* [[Deploying Bitnobi|Requirements and Deploying Bitnobi]]
 * [[Bitnobi Administration]]
 * [[Using Bitnobi]]
