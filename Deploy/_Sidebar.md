@@ -1,4 +1,3 @@
-**[[HOME|Home]]** > **[[Deploying Bitnobi]]**
-- [[Deploy Bitnobi (default)]]
-- [[ Deploy Bitnobi (CA signed cert)]]
+**[[HOME|Home]]** > **[[Deploying Bitnobi|Requirements and Deploying Bitnobi]]**
+- [[Deploy Bitnobi]]
 - [[ Azure VM setup]]
