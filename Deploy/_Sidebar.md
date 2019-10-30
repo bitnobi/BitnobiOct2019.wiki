@@ -2,5 +2,5 @@
 - [[Deploy Bitnobi]]
 - [[Azure VM setup]]
 - [[Smoke Test]]
-- [[Federation Smoke Test]]
+
 
