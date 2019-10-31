@@ -35,62 +35,7 @@ cd bitnobi
 mkdir backup
 mkdir logs
 ```
-Create a directory for nginx configuration and logs:
-```
-cd ~/bitnobi
-mkdir nginx
-cd nginx
-mkdir conf.d
-mkdir logs
-```
-Within the `conf.d` folder, create a file named `default.conf` with the following contents. Substitute the IP address of your host server for `my-ip-address`:
-```
-server {
-    listen       80 ssl;
-    listen       [::]:80 ssl;
-    server_name  localhost;
-    client_max_body_size  1000M;
 
-    ssl_certificate     /etc/ssl/certs/cert.pem;
-    ssl_certificate_key /etc/ssl/private/key.pem;
-
-    # proxy Bitnobi API calls to backend server
-    location /api/ {
-       proxy_pass "https://my-ip-address:8000/";
-    }
-
-    # proxy Bitnobi socket io calls to backend server
-    location /socket.io/ {
-        proxy_pass "https://my-ip-address:8000";
-        proxy_redirect off;
-
-        proxy_http_version 1.1;
-
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection "Upgrade";
-
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    }
-
-    location / {
-        root   /usr/share/nginx/html;
-        index  index.html index.htm;
-        try_files $uri $uri/ /index.html;
-    }
-
-    #error_page  404              /404.html;
-
-    # redirect server error pages to the static page /50x.html
-    #
-    error_page   500 502 503 504  /50x.html;
-    location = /50x.html {
-        root   /usr/share/nginx/html;
-    }
-}
-
-```
 
 ### 4. Create and Run the Backend Container
 Go to the bitnobi folder (`cd ~/bitnobi`) and create a bash script `start-bitnobi-be.sh` with the following contents:
@@ -161,6 +106,63 @@ e3c8952f0236        hello-world         "/hello"            18 hours ago        
 ```
 
 ### 7. Create and Run the Frontend container
+Create a directory for nginx configuration and logs:
+```
+cd ~/bitnobi
+mkdir nginx
+cd nginx
+mkdir conf.d
+mkdir logs
+```
+Within the `conf.d` folder, create a file named `default.conf` with the following contents. Substitute the hostname or IP address of your host server for `my-ip-address`:
+```
+server {
+    listen       80 ssl;
+    listen       [::]:80 ssl;
+    server_name  localhost;
+    client_max_body_size  1000M;
+
+    ssl_certificate     /etc/ssl/certs/cert.pem;
+    ssl_certificate_key /etc/ssl/private/key.pem;
+
+    # proxy Bitnobi API calls to backend server
+    location /api/ {
+       proxy_pass "https://my-ip-address:8000/";
+    }
+
+    # proxy Bitnobi socket io calls to backend server
+    location /socket.io/ {
+        proxy_pass "https://my-ip-address:8000";
+        proxy_redirect off;
+
+        proxy_http_version 1.1;
+
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "Upgrade";
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
+    location / {
+        root   /usr/share/nginx/html;
+        index  index.html index.htm;
+        try_files $uri $uri/ /index.html;
+    }
+
+    #error_page  404              /404.html;
+
+    # redirect server error pages to the static page /50x.html
+    #
+    error_page   500 502 503 504  /50x.html;
+    location = /50x.html {
+        root   /usr/share/nginx/html;
+    }
+}
+
+```
+
 Go to the bitnobi folder (`cd ~/bitnobi`) and create a bash script `start-bitnobi-fe.sh` with the following contents:
 ```
 #!/bin/bash
