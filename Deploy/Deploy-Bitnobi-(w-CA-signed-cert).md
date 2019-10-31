@@ -189,6 +189,8 @@ docker run -d --rm -p 3000:80 \
 --mount type=bind,source="$(pwd)"/nginx/logs,target=/var/log/nginx \
 --mount type=bind,source="$(pwd)"/nginx/conf.d,target=/etc/nginx/conf.d \
 --mount type=bind,source=/etc/localtime,target=/etc/localtime,readonly \
+--mount type=bind,source="$(pwd)"/bitnobiSslCerts/cert.pem,target=/etc/ssl/certs/cert.pem,readonly \
+--mount type=bind,source="$(pwd)"/bitnobiSslCerts/key.pem,target=/etc/ssl/private/key.pem,readonly \
 --name bitnobi-front-nginx demo.bitnobi.com:5043/bitnobi-fe-oct-2019-pilot
 ```
 Once you have created this file, make it executable and run it:
