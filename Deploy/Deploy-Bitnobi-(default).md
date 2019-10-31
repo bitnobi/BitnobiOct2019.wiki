@@ -1,4 +1,4 @@
-By default, Bitnobi is bundled with a self-signed certificate to support HTTPS. These will generate browser warnings the first time that a user connects to your Bitnobi site. If you have a CA signed certificate, please see [[this section|Deploy Bitnobi (w CA signed cert)]] for the extra steps.
+By default, Bitnobi is bundled with a self-signed certificate to support HTTPS and this page describes the deployment steps with the bundled certificate. Self-signed certificates will generate browser warnings the first time that a user connects to your Bitnobi site. If you have a CA signed certificate and wish to use it instead, please see [[this section|Deploy Bitnobi (w CA signed cert)]] for the deployment steps.
 
 Log into the server and open a terminal window for the following steps. 
 
@@ -9,26 +9,87 @@ The docker command `docker ps -a` will list which containers are present and `do
 If you are getting permission errors trying to run docker on linux, please have a look at:
 https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-root-user
 
-The following commands will remove the existing bitnobi container and image:
+Bitnobi runs one docker container for the front-end and another for the backend. The following commands will remove the existing bitnobi containers and images:
 ```
+docker stop bitnobi-front
+docker stop bitnobi
 docker rm bitnobi
-docker rmi bitnobi
+docker rmi <bitnobi fe image name> <bitnobi be image name>
 ```
 
-### 2. Obtain a Bitnobi Docker Image
+### 2. Obtain Bitnobi Docker Images
 login to the Bitnobi docker repository using your assigned userid/password and then pull the image to your server.
 ```
 docker login demo.bitnobi.com:5043
-docker pull demo.bitnobi.com:5043/bitnobi-mar-2019-pilot
-docker tag demo.bitnobi.com:5043/bitnobi-mar-2019-pilot bitnobi
+docker pull demo.bitnobi.com:5043/bitnobi-fe-oct-2019-pilot
+docker pull demo.bitnobi.com:5043/bitnobi-oct-2019-pilot
 ```
-The Bitnobi image is > 5GB in size so the pull request can take a few minutes to complete.
+The pull requests can take a few minutes to complete.
 
-### 3. Create Bitnobi Backup Directory
-Create a directory for holding Bitnobi backup files. For example:
+### 3. Create Bitnobi Directories
+Create a directory for holding Bitnobi shell commands, logs and backup files. For example:
 ```
 cd ~
-mkdir bitnobiBackup
+mkdir bitnobi
+cd bitnobi
+mkdir backup
+mkdir logs
+```
+Create a directory for nginx configuration and logs:
+```
+cd ~/bitnobi
+mkdir nginx
+cd nginx
+mkdir conf.d
+mkdir logs
+```
+Within the `conf.d` folder, create a file named `default.conf` with the following contents. Substitute the IP address of your host server for `my-ip-address`:
+```
+server {
+    listen       80 ssl;
+    listen       [::]:80 ssl;
+    server_name  localhost;
+    client_max_body_size  1000M;
+
+    ssl_certificate     /etc/ssl/certs/cert.pem;
+    ssl_certificate_key /etc/ssl/private/key.pem;
+
+    # proxy Bitnobi API calls to backend server
+    location /api/ {
+       proxy_pass "https://my-ip-address:8000/";
+    }
+
+    # proxy Bitnobi socket io calls to backend server
+    location /socket.io/ {
+        proxy_pass "https://my-ip-address:8000";
+        proxy_redirect off;
+
+        proxy_http_version 1.1;
+
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "Upgrade";
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
+    location / {
+        root   /usr/share/nginx/html;
+        index  index.html index.htm;
+        try_files $uri $uri/ /index.html;
+    }
+
+    #error_page  404              /404.html;
+
+    # redirect server error pages to the static page /50x.html
+    #
+    error_page   500 502 503 504  /50x.html;
+    location = /50x.html {
+        root   /usr/share/nginx/html;
+    }
+}
+
 ```
 
 ### 4. Create and Run a Bitnobi Container
