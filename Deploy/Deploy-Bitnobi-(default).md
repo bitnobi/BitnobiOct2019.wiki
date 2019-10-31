@@ -160,7 +160,7 @@ fd816960b403        bitnobi             "/bin/bash"         4 minutes ago       
 e3c8952f0236        hello-world         "/hello"            18 hours ago        Exited (0) 18 hours ago                                                    infallible_wiles
 ```
 
-7. Create and Run the Frontend container
+### 7. Create and Run the Frontend container
 Go to the bitnobi folder (`cd ~/bitnobi`) and create a bash script `start-bitnobi-fe.sh` with the following contents:
 ```
 #!/bin/bash
@@ -180,49 +180,8 @@ Once you have created this file, make it executable and run it:
 ```
 This runs the bitnobi-front-nginx image in detached mode and automatically starts nginx. Mounts the nginx configuration from `~/bitnobi/nginx/conf.d/default.conf`. Using `docker stop bitnobi-front-nginx` will stop the container and delete it. The URL for the Bitnobi backend can be changed by editing `ProductionScripts/nginx/conf.d/default.conf` prior to starting the container.
 
-### 7. Open Bitnobi UI
+### 8. Open Bitnobi UI
 Now open a Chrome browser and navigate to `https://<server name>:3000`. This should open the Bitnobi main page. Please note that because you are using a self-signed certificate the browser will generate warnings the first time that you access the Bitnobi site.
 
-### 8. Create Admin User
+### 9. Create Admin User
 The first user to sign up to Bitnobi will become the `admin` user. Please sign up now and define a username and password for the admin user.
-
-# Deploy Bitnobi (CA signed cert)
-
-If you have a signed SSL certificate from a Certificate Authority that you wish to use with Bitnobi, you need take some extra steps during deployment. 
-
-After step 3 (Create Bitnobi Backup Directory) please create a directory and copy over the certificate into it and name the files `key.pem` and `cert.pem`. For example if you used the "letsencrypt" site to create certificates with the subdomain name "demo.bitnobi.com" the steps would be:
-```
-cd ~
-mkdir bitnobiSslCerts
-sudo cp /etc/letsencrypt/live/demo.bitnobi.com/privkey1.pem bitnobiSslCerts/key.pem
-sudo cp /etc/letsencrypt/live/demo.bitnobi.com/fullchain.pem bitnobiSslCerts/cert.pem
-```
-
-For step 4 (Create and Run a Bitnobi Container) substitute the following command which includes a mount point for your certificate:
-```
-docker run -it \
--p 8000:8000 -p 8888:8888 \
---name bitnobi \
---cap-add IPC_LOCK \
---mount type=bind,source="$(pwd)"/bitnobiBackup,target=/home/Bitnobi-V1/backup \
---mount type=bind,source=/etc/localtime,target=/etc/localtime,readonly \
---mount type=bind,source="$(pwd)"/bitnobiSslCerts,target=/home/Bitnobi-V1/DPprototype/config/sslcerts,readonly \
-bitnobi /bin/bash
-```
-This will over-ride the default self-signed certificate in the Bitnobi image with your signed CA certificate.
-
-Follow step 5 (Initialize Email Settings) as usual.
-
-For step 6 (Start Bitnobi Processes) call the `vault-init.sh` with your Certificate domain name as a parameter before calling `startScript.sh`. For example if we have the subdomain name "demo.bitnobi.com" the steps would be
-```
-cd /home/Bitnobi-V1
-./vault-init.sh demo.bitnobi.com
-./startScript.sh
-```
-
-All other steps are unchanged.
-
-When you connect to the Bitnobi main page with your browser, you should no longer see any browser warnings about unsafe HTTPS certificates.
-
-
-
