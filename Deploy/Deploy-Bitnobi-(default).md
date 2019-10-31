@@ -1,9 +1,4 @@
-
-1. [Deploy Bitnobi (default)](#deploy-bitnobi-default)
-2. [Deploy Bitnobi (CA signed cert)](#deploy-bitnobi-ca-signed-cert)
-
-# Deploy Bitnobi (default)
-By default, Bitnobi is bundled with a self-signed certificate to support HTTPS. These will generate browser warnings the first time that a user connects to your Bitnobi site. If you have a CA signed certificate, please see [this section](#deploy-bitnobi-ca-signed-cert) for the extra steps.
+By default, Bitnobi is bundled with a self-signed certificate to support HTTPS. These will generate browser warnings the first time that a user connects to your Bitnobi site. If you have a CA signed certificate, please see [[this section|Deploy Bitnobi (w CA signed cert)]] for the extra steps.
 
 Log into the server and open a terminal window for the following steps. 
 
