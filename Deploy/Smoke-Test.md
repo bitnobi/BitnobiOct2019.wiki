@@ -29,7 +29,7 @@ This set of tests should be run after Bitnobi is deployed to a new server to ver
 * verify that initially no datasources are available. 
 * exit workflow editor.
 * for workflow named "audit log", click on "Workflow Access Control" button (padlock shaped icon) and use dialog box to select "Default Policy for Root User" and click "Save" button
-* edit workflow "sharing test", delete old Datasource element and drag in a new one.
+* edit workflow "sharing test", click on the Datasource element and press "Select Datasource".
 * "audit log" should now be available as a data source.
 
 ### 5. create a workflow "python test": AuditLog -> Python -> Result
