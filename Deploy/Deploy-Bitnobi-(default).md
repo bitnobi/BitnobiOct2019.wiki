@@ -11,7 +11,7 @@ https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-
 
 Bitnobi runs one docker container for the front-end and another for the backend. The following commands will remove the existing bitnobi containers and images:
 ```
-docker stop bitnobi-front
+docker stop bitnobi-front-nginx
 docker stop bitnobi
 docker rm bitnobi
 docker rmi <bitnobi fe image name> <bitnobi be image name>
@@ -92,9 +92,13 @@ server {
 
 ```
 
-### 4. Create and Run a Bitnobi Container
+### 4. Create and Run the Backend Container
 Go to the bitnobi folder (`cd ~/bitnobi`) and create a bash script `start-bitnobi-be.sh` with the following contents:
 ```
+#!/bin/bash    #!/bin/bash
+
+rm "$(pwd)"/logs/*
+
 docker run -it \
 -p 8000:8000 -p 8888:8888 \
 --name bitnobi \
@@ -111,7 +115,12 @@ demo.bitnobi.com:5043/bitnobi-oct-2019-pilot /bin/bash
 * the --mount logs option causes the logs directory in the container to map to the `~/bitnobi/logs` directory in the host. This makes it easier to get at the logs in the host filesystem rather than having to go to the docker container.
 * the --mount localtime option causes the container to use the same timezone as the host
 
-Once you have executed the `docker run` command, your terminal will attach to a `bash` shell running in your new container. Any commands that you type now will be executed in the container.
+Once you have created this file, make it executable and run it:
+```
+  chmod a+x start-bitnobi-be.sh
+  ./start-bitnobi-be.sh
+```
+This will create the container then attach to a `bash` shell running in your new container. Any commands that you type now will be executed in the docker container.
 
 ### 5. Initialize Email Settings
 Bitnobi needs access to an SMTP email server to send email to the user when a "forgot password" request is made. Bitnobi will otherwise run fine without this and you can skip this step if you do not have an email server available. 
@@ -125,7 +134,7 @@ Run the following command and it will prompt you for:
 This command will create the file `set_email_env.sh` which will be used by the `startScript.sh` command later. Should you need to change the email server settings at some later date, you can run this command again and the next invocation of `startScript.sh` will pick up the new values.
 
 ### 6. Start Bitnobi Processes
-Now we need to start the Bitnobi processes in the container. Enter the following commands:
+Now we need to start the Bitnobi processes in the backend container. Enter the following commands:
 ```
 cd /home/Bitnobi-V1
 ./startScript.sh
@@ -151,8 +160,28 @@ fd816960b403        bitnobi             "/bin/bash"         4 minutes ago       
 e3c8952f0236        hello-world         "/hello"            18 hours ago        Exited (0) 18 hours ago                                                    infallible_wiles
 ```
 
+7. Create and Run the Frontend container
+Go to the bitnobi folder (`cd ~/bitnobi`) and create a bash script `start-bitnobi-fe.sh` with the following contents:
+```
+#!/bin/bash
+
+rm "$(pwd)"/nginx/logs/*
+
+docker run -d --rm -p 3000:80 \
+--mount type=bind,source="$(pwd)"/nginx/logs,target=/var/log/nginx \
+--mount type=bind,source="$(pwd)"/nginx/conf.d,target=/etc/nginx/conf.d \
+--mount type=bind,source=/etc/localtime,target=/etc/localtime,readonly \
+--name bitnobi-front-nginx demo.bitnobi.com:5043/bitnobi-fe-oct-2019-pilot
+```
+Once you have created this file, make it executable and run it:
+```
+  chmod a+x start-bitnobi-fe.sh
+  ./start-bitnobi-fe.sh
+```
+This runs the bitnobi-front-nginx image in detached mode and automatically starts nginx. Mounts the nginx configuration from `~/bitnobi/nginx/conf.d/default.conf`. Using `docker stop bitnobi-front-nginx` will stop the container and delete it. The URL for the Bitnobi backend can be changed by editing `ProductionScripts/nginx/conf.d/default.conf` prior to starting the container.
+
 ### 7. Open Bitnobi UI
-Now open a Chrome browser and navigate to `https://<server name>:8000`. This should open the Bitnobi main page. Please note that because you are using a self-signed certificate the browser will generate warnings the first time that you access the Bitnobi site.
+Now open a Chrome browser and navigate to `https://<server name>:3000`. This should open the Bitnobi main page. Please note that because you are using a self-signed certificate the browser will generate warnings the first time that you access the Bitnobi site.
 
 ### 8. Create Admin User
 The first user to sign up to Bitnobi will become the `admin` user. Please sign up now and define a username and password for the admin user.
