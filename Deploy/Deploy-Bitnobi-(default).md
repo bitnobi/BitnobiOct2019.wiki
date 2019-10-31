@@ -93,23 +93,23 @@ server {
 ```
 
 ### 4. Create and Run a Bitnobi Container
-The following command will create a new container from the bitnobi docker image and run it:
+Go to the bitnobi folder (`cd ~/bitnobi`) and create a bash script `start-bitnobi-be.sh` with the following contents:
 ```
 docker run -it \
 -p 8000:8000 -p 8888:8888 \
 --name bitnobi \
 --cap-add IPC_LOCK \
---mount type=bind,source="$(pwd)"/bitnobiBackup,target=/home/Bitnobi-V1/backup \
+--mount type=bind,source="$(pwd)"/backup,target=/home/Bitnobi-V1/backup \
+--mount type=bind,source="$(pwd)"/logs,target=/root/.pm2/logs \
 --mount type=bind,source=/etc/localtime,target=/etc/localtime,readonly \
-bitnobi /bin/bash
+demo.bitnobi.com:5043/bitnobi-oct-2019-pilot /bin/bash
 ```
-
 * The -p options expose port 8000 for the main Bitnobi UI and port 8888 for the Jupyter notebooks server.
 * The --name option gives the name "bitnobi" to the new docker container
 * the --cap-add IPC_LOCK allows the vault process to lock memory to prevent it from swapping out.
+* the --mount backup option causes the backup directory in the container to map to the `~/bitnobi/backup` directory in the host. This allows the `bitnobiBackup.sh` command to store backups in the host filesystem rather than inside the container.
+* the --mount logs option causes the logs directory in the container to map to the `~/bitnobi/logs` directory in the host. This makes it easier to get at the logs in the host filesystem rather than having to go to the docker container.
 * the --mount localtime option causes the container to use the same timezone as the host
-* the --mount bitnobiBackup option causes the backup directory in the container to map to the bitnobiBackup directory in the host. This allows the `bitnobiBackup.sh` command to store backups in the host filesystem rather than inside the container.
-
 
 Once you have executed the `docker run` command, your terminal will attach to a `bash` shell running in your new container. Any commands that you type now will be executed in the container.
 
