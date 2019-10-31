@@ -11,6 +11,7 @@ This set of tests should be run after Bitnobi is deployed to a new server to ver
 ### 1. Direct browser to Bitnobi server
 * verify that https: is being used and http: is denied
 * no warnings about unsecure content.
+* press the `(i)` icon in the upper right hand corner of the page an the `About Bitnobi` box should pop up. Check that we are running the correct version of Bitnobi frontend and backend.
 
 ### 2. Signin as admin user, 
 * creating an admin user is part of deployment instructions. First user to signup becomes the administrator. 
