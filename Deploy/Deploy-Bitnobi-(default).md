@@ -11,9 +11,9 @@ https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-
 
 Bitnobi runs one docker container for the front-end and another for the backend. The following commands will remove the existing bitnobi containers and images:
 ```
-docker stop bitnobi-front-nginx
-docker stop bitnobi
-docker rm bitnobi
+docker stop bitnobi-fe
+docker stop bitnobi-be
+docker rm bitnobi-be
 docker rmi <bitnobi fe image name> <bitnobi be image name>
 ```
 
@@ -35,7 +35,6 @@ cd bitnobi
 mkdir backup
 mkdir logs
 ```
-
 
 ### 4. Create and Run the Backend Container
 Create a docker bridge network to allow private communications between the Bitnobi containers:
