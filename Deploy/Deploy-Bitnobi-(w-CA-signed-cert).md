@@ -44,6 +44,12 @@ sudo cp /etc/letsencrypt/live/demo.bitnobi.com/fullchain.pem bitnobiSslCerts/cer
 ```
 
 ### 4. Create and Run the Backend Container
+Create a docker bridge network to allow private communications between the Bitnobi containers:
+```
+docker network create --driver bridge bitnobi-nw
+```
+The docker command `docker network ls` can be used to inspect the networks.
+
 Go to the bitnobi folder (`cd ~/bitnobi`) and create a bash script `start-bitnobi-be.sh` with the following contents:
 ```
 #!/bin/bash    #!/bin/bash
@@ -52,21 +58,23 @@ rm "$(pwd)"/logs/*
 
 docker run -it \
 -p 8000:8000 -p 8888:8888 \
---name bitnobi \
+--name bitnobi-be \
 --cap-add IPC_LOCK \
 --mount type=bind,source="$(pwd)"/backup,target=/home/Bitnobi-V1/backup \
 --mount type=bind,source="$(pwd)"/logs,target=/root/.pm2/logs \
 --mount type=bind,source=/etc/localtime,target=/etc/localtime,readonly \
 --mount type=bind,source="$(pwd)"/bitnobiSslCerts,target=/home/Bitnobi-V1/DPprototype/config/sslcerts,readonly \
+--network=bitnobi-nw \
 demo.bitnobi.com:5043/bitnobi-oct-2019-pilot /bin/bash
 ```
 * The -p options expose port 8000 for the main Bitnobi UI and port 8888 for the Jupyter notebooks server.
-* The --name option gives the name "bitnobi" to the new docker container
+* The --name option gives the name "bitnobi-be" to the new docker container
 * the --cap-add IPC_LOCK allows the vault process to lock memory to prevent it from swapping out.
 * the --mount backup option causes the backup directory in the container to map to the `~/bitnobi/backup` directory in the host. This allows the `bitnobiBackup.sh` command to store backups in the host filesystem rather than inside the container.
 * the --mount logs option causes the logs directory in the container to map to the `~/bitnobi/logs` directory in the host. This makes it easier to get at the logs in the host filesystem rather than having to go to the docker container.
 * the --mount localtime option causes the container to use the same timezone as the host
 * the --mount bitnobiSslCerts will over-ride the default self-signed certificate in the Bitnobi image with your signed CA certificate.
+* the --network=bitnobi-nw option connects the container to the `bitnobi-nw` bridge network that we created in a previous step.
 
 Once you have created this file, make it executable and run it:
 ```
@@ -116,9 +124,8 @@ Now press the key sequence `ctrl-p ctrl-q` to detach the container and return to
 You can now run the `docker ps -a` command to verify that the container is still running, and it should return something like:
 ```
 $ docker ps -a
-CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS                    PORTS                                            NAMES
-fd816960b403        bitnobi             "/bin/bash"         4 minutes ago       Up 4 minutes              0.0.0.0:8000->8000/tcp, 0.0.0.0:8888->8888/tcp   bitnobi
-e3c8952f0236        hello-world         "/hello"            18 hours ago        Exited (0) 18 hours ago                                                    infallible_wiles
+CONTAINER ID        IMAGE                                             COMMAND                  CREATED             STATUS              PORTS                                            NAMES
+822b74420347        demo.bitnobi.com:5043/bitnobi-oct-2019-pilot      "/bin/bash"              About an hour ago   Up About an hour    8000/tcp, 8888/tcp                               bitnobi-be
 ```
 
 ### 8. Create and Run the Frontend container
