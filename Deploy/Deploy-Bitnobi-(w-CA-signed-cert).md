@@ -57,7 +57,6 @@ Go to the bitnobi folder (`cd ~/bitnobi`) and create a bash script `start-bitnob
 rm "$(pwd)"/logs/*
 
 docker run -it \
--p 8000:8000 -p 8888:8888 \
 --name bitnobi-be \
 --cap-add IPC_LOCK \
 --mount type=bind,source="$(pwd)"/backup,target=/home/Bitnobi-V1/backup \
