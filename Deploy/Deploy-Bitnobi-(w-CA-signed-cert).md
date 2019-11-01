@@ -137,7 +137,7 @@ cd nginx
 mkdir conf.d
 mkdir logs
 ```
-Within the `conf.d` folder, create a file named `default.conf` with the following contents. Substitute the hostname or IP address of your host server for `my-ip-address`:
+Within the `conf.d` folder, create a file named `default.conf` with the following contents:
 ```
 server {
     listen       80 ssl;
@@ -150,12 +150,12 @@ server {
 
     # proxy Bitnobi API calls to backend server
     location /api/ {
-       proxy_pass "https://my-ip-address:8000/";
+       proxy_pass "https://bitnobi-be:8000/";
     }
 
     # proxy Bitnobi socket io calls to backend server
     location /socket.io/ {
-        proxy_pass "https://my-ip-address:8000";
+        proxy_pass "https://bitnobi-be:8000";
         proxy_redirect off;
 
         proxy_http_version 1.1;
@@ -193,19 +193,21 @@ Go to the bitnobi folder (`cd ~/bitnobi`) and create a bash script `start-bitnob
 rm "$(pwd)"/nginx/logs/*
 
 docker run -d --rm -p 3000:80 \
+--name bitnobi-fe \
 --mount type=bind,source="$(pwd)"/nginx/logs,target=/var/log/nginx \
 --mount type=bind,source="$(pwd)"/nginx/conf.d,target=/etc/nginx/conf.d \
 --mount type=bind,source=/etc/localtime,target=/etc/localtime,readonly \
 --mount type=bind,source="$(pwd)"/bitnobiSslCerts/cert.pem,target=/etc/ssl/certs/cert.pem,readonly \
 --mount type=bind,source="$(pwd)"/bitnobiSslCerts/key.pem,target=/etc/ssl/private/key.pem,readonly \
---name bitnobi-front-nginx demo.bitnobi.com:5043/bitnobi-fe-oct-2019-pilot
+--network=bitnobi-nw \
+demo.bitnobi.com:5043/bitnobi-fe-oct-2019-pilot
 ```
 Once you have created this file, make it executable and run it:
 ```
   chmod a+x start-bitnobi-fe.sh
   ./start-bitnobi-fe.sh
 ```
-This runs the bitnobi-front-nginx image in detached mode and automatically starts nginx. Mounts the nginx configuration from `~/bitnobi/nginx/conf.d/default.conf`. Using `docker stop bitnobi-front-nginx` will stop the container and delete it. The URL for the Bitnobi backend can be changed by editing `ProductionScripts/nginx/conf.d/default.conf` prior to starting the container.
+This runs the bitnobi-fe image in detached mode and automatically starts nginx. Mounts the nginx configuration from `~/bitnobi/nginx/conf.d/default.conf`. Using `docker stop bitnobi-fe` will stop the container and delete it. 
 
 ### 9. Open Bitnobi UI
 Now open a Chrome browser and navigate to `https://<server name>:3000`. This should open the Bitnobi main page.
