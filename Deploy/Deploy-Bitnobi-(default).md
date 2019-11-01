@@ -59,8 +59,7 @@ docker run -it \
 --network=bitnobi-nw \
 demo.bitnobi.com:5043/bitnobi-oct-2019-pilot /bin/bash
 ```
-* The -p options expose port 8000 for the main Bitnobi UI and port 8888 for the Jupyter notebooks server.
-* The --name option gives the name "bitnobi" to the new docker container
+* The --name option gives the name "bitnobi-be" to the new docker container
 * the --cap-add IPC_LOCK allows the vault process to lock memory to prevent it from swapping out.
 * the --mount backup option causes the backup directory in the container to map to the `~/bitnobi/backup` directory in the host. This allows the `bitnobiBackup.sh` command to store backups in the host filesystem rather than inside the container.
 * the --mount logs option causes the logs directory in the container to map to the `~/bitnobi/logs` directory in the host. This makes it easier to get at the logs in the host filesystem rather than having to go to the docker container.
