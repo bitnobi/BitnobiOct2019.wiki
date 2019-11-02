@@ -93,6 +93,17 @@ Run the following command and it will prompt you for:
 ```
 This command will create the file `set_email_env.sh` which will be used by the `startScript.sh` command later. Should you need to change the email server settings at some later date, you can run this command again and the next invocation of `startScript.sh` will pick up the new values.
 
+Note that if you are using a `postfix` mail server on your host, you will need to
+modify its configuration to accept SMTP relay from docker containers.
+To do this edit the `/etc/postfix/main.cf` file to modify the `mynetworks` line to contain:
+```
+      mynetworks = 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128 172.16.0.0/12
+```
+and then restart postfix:
+```
+    sudo service postfix restart
+```
+
 ### 6. Initialize vault with CA signed certificate
 We need to call the `vault-init.sh` with your Certificate domain name as a parameter before calling `startScript.sh`. For example if we have the subdomain name "demo.bitnobi.com" the steps would be
 ```
