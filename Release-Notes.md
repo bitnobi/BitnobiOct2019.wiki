@@ -30,10 +30,10 @@ and Jupyter Notebooks for algorithm exploration.
 Also uses nginx to serve UI pages and provide a reverse-proxy to the backend container. 
 The purpose here was to improve the code maintainability and move away from the 
 old Angular.JS framework that had its final release in June 2018.
+* this distribution installs everything into two docker containers: one for UI, one for backend.
 
 
 ### Known limitations
-* this distribution installs everything into two docker containers: one for UI, one for backend.
 * designed to have up to 20 users with max of 5 users simultaneously signed in and actively using Bitnobi. 
 * has been load tested with 8 users simultaneously running workflows with 100K row data sources. 
 * for reasonable performance we recommend a maximum data set size of around 1 million rows. Has been load tested with a 10 million row dataset.
