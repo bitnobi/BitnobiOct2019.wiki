@@ -18,7 +18,7 @@ Here are the elements available in the Reports editor:
 
 ### PieChart
 
-[[images/donut chart - movies by genre.png]]
+[[images/pie chart - movies by genre.png]]
 
 Here is a copy of the data used to create the above example: [[movies_data.csv]].  
 Here are the parameters used to define the chart:
