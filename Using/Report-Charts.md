@@ -89,7 +89,8 @@ Here are the parameters used to define the chart:
 
 ***
 
-### Line Focus Chart
+### Multi-Series Line Chart
+ (w.i.p.)
 
 [[images/line focus chart - music industry data.png]]
 
@@ -105,19 +106,6 @@ Here are the parameters used to define the chart:
 |Metric  | how to aggregate data if there are multiple values for the same X coordinate. can be average, sum or count | average |
 
 
-***
-
-### Range Picker
-
-[[images/Range Picker - music industry data.png]]
-
-In this example, we use the Range Picker to control the Year range for music industry data displayed in a Line Focus Chart. Here is a copy of the data used to create the above example: [[music_industry_time_series.csv]].  
-Here are the parameters used to define the chart:
-
-| Chart parameter| Parameter description | Data column or value used in example|
-|----|----|----|
-| Range Source: |data column to filter | Year |
-| Range Type: |data type of column. Must be date or number. | date |
 
 ### Text Box
 
