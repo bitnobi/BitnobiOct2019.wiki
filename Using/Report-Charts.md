@@ -4,9 +4,9 @@ Here are the elements available in the Reports editor:
 
 | Element Type | Comments |
 |----|----|
-| [pie chart](#pie-chart) | displays % of total for each category |
-| [bar Chart](#bar-chart) | presents grouped data with rectangular bars with heights proportional to the values that they represent.|
-| [tabular Chart](#tabular-chart) | displays data as a scrollable table |
+| [Pie Chart](#pie-chart) | displays % of total for each category |
+| [Bar Chart](#bar-chart) | presents grouped data with rectangular bars with heights proportional to the values that they represent.|
+| [Tabular Chart](#tabular-chart) | displays data as a scrollable table |
 | [Map Chart](#map-chart) | uses Google Maps to display either heatmap or markers |
 | [Multi-Bar Chart](#multi-bar-chart) | traditional x-y plot |
 | [Multi-Series Line Chart](#multi-series-line-chart) | traditional x-y plot |
@@ -16,7 +16,7 @@ Here are the elements available in the Reports editor:
 ***
 
 
-### PieChart
+### Pie Chart
 
 [[images/pie chart - movies by genre.png]]
 
@@ -43,6 +43,15 @@ Here are the parameters used to define the chart:
 | Select Y Field | data column to used for vertical axis. Must be numeric | Box Office (millions) |
 | Enter Y Axis Label | label for Y axis | "Box Office (million $)" |
 | Select Metric Field |how to aggregate Y data if there are multiple values for the same X value. can be sum, mean or count | sum |
+
+***
+
+### Tabular Chart
+
+[[images/tabular chart - movie box office receipts.png]]
+
+Here is a copy of the data used to create the above example: [[movies_data.csv]].  
+Other than selection the chart type, there are no parmeters to enter.
 
 
 ***
