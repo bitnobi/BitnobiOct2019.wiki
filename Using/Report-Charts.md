@@ -53,7 +53,39 @@ Here are the parameters used to define the chart:
 Here is a copy of the data used to create the above example: [[movies_data.csv]].  
 To minimize browser memory usage, this chart fetches a maximum of 1000 rows from the data source. 
 It is possible to "page" through the entire data source using the arrow keys at the bottom of the chart.
+***
 
+### Map Chart
+
+[[images/map chart - mlocation data.png]]
+
+Here is a copy of the data used to create the above example: [[mlocation1.json]].  
+Here are the parameters used to define the chart:
+
+| Chart parameter| Parameter description | Data column used in example|
+|----|----|----|
+| Type: | how to mark the data points on the map. Can be markers or heatmap. | heatmap |
+| Lattitude: | data column to use to provide lattitude. |lattitude |
+| Longitude: | data column to use to provide longitude. |longitude |
+| Data: | data column to use as text in pop up tag for markers. |deviceName |
+
+***
+
+### Multi-Bar Chart
+
+[[images/multi-bar chart - sales by product segregated by country.png]]
+
+Here is a copy of the data used to create the above example: [[financial_sample_25.csv]].  
+Here are the parameters used to define the chart:
+
+| Chart parameter| Parameter description | Data column or value used in example|
+|----|----|----|
+| Select Key Field | data column to use to segregate data. | Country |
+| Select X Field |data column to use on horizontal axis. | Product |
+| Enter X Axis Label | label for X axis | "Product" |
+| Select Y Field | data column to used for vertical axis. Must be numeric | Units Sold |
+| Enter Y Axis Label | label for Y axis | "Units Sold" |
+| Select Metric Field |how to aggregate Y data if there are multiple values for the same X value. can be sum, mean or count | sum |
 
 ***
 
@@ -72,23 +104,6 @@ Here are the parameters used to define the chart:
 |Data Series: Y | data column to used for vertical axis. Must be numeric |market share |
 |Metric  | how to aggregate data if there are multiple values for the same X coordinate. can be average, sum or count | average |
 
-***
-
-
-
-### Map Chart
-
-[[images/map chart - mlocation data.png]]
-
-Here is a copy of the data used to create the above example: [[mlocation1.json]].  
-Here are the parameters used to define the chart:
-
-| Chart parameter| Parameter description | Data column used in example|
-|----|----|----|
-| Type: | how to mark the data points on the map. Can be markers or heatmap. | heatmap |
-| Lattitude: | data column to use to provide lattitude. |lattitude |
-| Longitude: | data column to use to provide longitude. |longitude |
-| Data: | data column to use as text in pop up tag for markers. |deviceName |
 
 ***
 
