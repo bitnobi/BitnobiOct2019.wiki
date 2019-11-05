@@ -51,7 +51,8 @@ Here are the parameters used to define the chart:
 [[images/tabular chart - movie box office receipts.png]]
 
 Here is a copy of the data used to create the above example: [[movies_data.csv]].  
-Other than selection the chart type, there are no parmeters to enter.
+To minimize browser memory usage, this chart fetches a maximum of 1000 rows from the data source. 
+It is possible to "page" through the entire data source using the arrow keys at the bottom of the chart.
 
 
 ***
