@@ -16,7 +16,7 @@ Below is a summary of the element types. Clicking on the element name will jump 
 | |[SQL](#sql)| allows specifying an external SQL database and query to use as a datasource|
 | |[Workflow](#workflow) |runs the specified workflow and uses its result set |
 | **Operations**|  | elements in a workflow that modify data|
-| |[Alter](#alter)| allows disabling fields, renaming fields and changing field datatype| |
+| |[Alter](#alter)| allows renaming fields and changing field datatype| |
 | |[Group](#group)| group rows that have the same values into summary rows and perform an aggregation on one of the columns.|
 | |[Join](#join)| combines two data flows based on the common columns in the two flows (like a SQL inner join)|
 | |[Python](#python)| allows the user to create a Python function to modify the row contents or create new rows. |
@@ -58,7 +58,7 @@ Only those results where the a policy matches your user attributes will appear i
 *** 
 # Operations
 ## Alter
-* allows changing the names of columns and/or disabling specific columns in the data flow
+* allows changing the names of columns in the data flow
 * allows changing column datatypes. Some of the datasources may import numeric columns as a "string" datatype which can cause unexpected behaviour in a Select Where clause. 
 
 ## Group
