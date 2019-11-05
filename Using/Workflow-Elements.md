@@ -45,6 +45,9 @@ Only those results where the a policy matches your user attributes will appear i
 ## Importer
 * allows uploading an external data file to Bitnobi to use a a datasource.
 * supports comma separated values (.csv) files and JSON (.json) format files.
+* all columns are set to a "string" datatype, so it may be necessary to use the `Alter` element to 
+change the datatype for numeric columns, especially if you plan to use this column in the "Where Condition" clause of a `Select` element.
+
 
 ## SQL
 * allows connecting to and querying an external MySQL database to use as a datasource
@@ -102,7 +105,7 @@ io.writeOutput(['john','2'])
 
 ## Select
 * allows filtering out columns in the data stream.
-* allows restricting which rows are passed along by creating "where" clauses that match conditions on specific columns. Note that for numeric columns, it may be necessary to use the "Alter" block to cast the datatype as "Integer" or "Float" to get proper numeric comparisons (e.g. selecting rows where id < 50). For string datatype the comparison is in dictionary (lexicographic) order. String comparisons can also use the "like" operation which matches substrings.
+* allows restricting which rows are passed along by creating "Where" conditions on specific columns (Field). Note that for numeric columns, it may be necessary to use the "Alter" block to cast the datatype as "Integer" or "Float" to get proper numeric comparisons (e.g. selecting rows where id < 50). For string datatype the comparison is in dictionary (lexicographic) order. String comparisons can also use the "like" operation which matches substrings.
 
 ## Union
 * concatenates two data sets with the same schema (like SQL Union).
