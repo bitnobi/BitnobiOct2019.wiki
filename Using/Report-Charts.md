@@ -73,7 +73,7 @@ Here are the parameters used to define the chart:
 
 ### Multi-Bar Chart
 
-[[images/multi-bar chart - sales by product segregated by country.png]]
+[[images/multi-bar chart - financial sample 25.png]]
 
 Here is a copy of the data used to create the above example: [[financial_sample_25.csv]].  
 Here are the parameters used to define the chart:
