@@ -31,16 +31,18 @@ Here are the parameters used to define the chart:
 
 ### Bar Chart
 
-[[images/discrete bar chart - movie box office receipts by genre.png]]
+[[images/bar chart - movie box office receipts by genre.png]]
 
 Here is a copy of the data used to create the above example: [[movies_data.csv]].  
 Here are the parameters used to define the chart:
 
 | Chart parameter| Parameter description | Data column or value used in example|
 |----|----|----|
-| Data Series: X |data column to use on horizontal axis. | Genre |
-| Data Series: Y | data column to used for vertical axis. Must be numeric | Box Office (millions) |
-| Metric |how to aggregate Y data if there are multiple values for the same X value. can be average, sum or count | sum |
+| Select X Field |data column to use on horizontal axis. | Genre |
+| Enter X Axis Label | label for X axis | "Genre" |
+| Select Y Field | data column to used for vertical axis. Must be numeric | Box Office (millions) |
+| Enter Y Axis Label | label for Y axis | "Box Office (million $)" |
+| Select Metric Field |how to aggregate Y data if there are multiple values for the same X value. can be sum, mean or count | sum |
 
 
 ***
