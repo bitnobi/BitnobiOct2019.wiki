@@ -10,7 +10,6 @@ Here are the elements available in the Reports editor:
 | [Map Chart](#map-chart) | uses Google Maps to display either heatmap or markers |
 | [Multi-Bar Chart](#multi-bar-chart) | traditional x-y plot |
 | [Multi-Series Line Chart](#multi-series-line-chart) | traditional x-y plot |
-| [Donut Chart](#donut-chart) | displays % of total for each category |
 | [Text Box](#text-box) | lets the user add text descriptions, HTML links and images to the report |
 
 ***
@@ -57,17 +56,7 @@ It is possible to "page" through the entire data source using the arrow keys at 
 
 ### Map Chart
 
-[[images/map chart - mlocation data.png]]
-
-Here is a copy of the data used to create the above example: [[mlocation1.json]].  
-Here are the parameters used to define the chart:
-
-| Chart parameter| Parameter description | Data column used in example|
-|----|----|----|
-| Type: | how to mark the data points on the map. Can be markers or heatmap. | heatmap |
-| Lattitude: | data column to use to provide lattitude. |lattitude |
-| Longitude: | data column to use to provide longitude. |longitude |
-| Data: | data column to use as text in pop up tag for markers. |deviceName |
+tbd
 
 ***
 
@@ -106,7 +95,7 @@ Here are the parameters used to define the chart:
 |Enter Y Axis Label | label string for X axis | "Date" |
 |Metric  | how to aggregate data if there are multiple values for the same X coordinate. can be Sum, Mean or Count | Sum|
 
-
+***
 
 ### Text Box
 
