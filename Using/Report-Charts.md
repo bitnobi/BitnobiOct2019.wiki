@@ -1,6 +1,6 @@
 Bitnobi has a basic reporting package to let you visualize the data resulting from running a workflow. You can add one or more chart elements to the report, resize them and position them on the page.
 
-Here are the elements available in the Reports editor:
+Here are the elements available in the Reports canvas:
 
 | Element Type | Comments |
 |----|----|
