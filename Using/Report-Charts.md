@@ -90,20 +90,21 @@ Here are the parameters used to define the chart:
 ***
 
 ### Multi-Series Line Chart
- (w.i.p.)
 
-[[images/line focus chart - music industry data.png]]
+[[images/multi-series chart - product sales over time.png]]
 
-Here is a copy of the data used to create the above example: [[music_industry_time_series.csv]].  
+Here is a copy of the data used to create the above example: [[financial_sample_25.csv]].  
 Here are the parameters used to define the chart:
 
 | Chart parameter| Parameter description | Data column or value used in example|
 |----|----|----|
-|Key Group | data column to use for grouping data. A line with a different colour is generated for each group  | media |
-|Data Series: X | data column to use on horizontal axis.  | year |
-|X column type | data type for horizontal axis. Can be either date or number. |date |
-|Data Series: Y | data column to used for vertical axis. Must be numeric |market share |
-|Metric  | how to aggregate data if there are multiple values for the same X coordinate. can be average, sum or count | average |
+|Select Key Field| data column to use for grouping data. A line with a different colour is generated for each group  | Product |
+|Select X Field | data column to use on horizontal axis.  | Date|
+|Select X axis datatype field| data type for horizontal axis. Can be either Date or Number. |Date |
+|Enter X Axis Label | label string for X axis | "Date" |
+|Select Y Field | data column to used for vertical axis. Must be numeric |Units Sold |
+|Enter Y Axis Label | label string for X axis | "Date" |
+|Metric  | how to aggregate data if there are multiple values for the same X coordinate. can be Sum, Mean or Count | Sum|
 
 
 
