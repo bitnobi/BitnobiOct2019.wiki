@@ -91,7 +91,7 @@ Here are the parameters used to define the chart:
 
 ### Multi-Series Line Chart
 
-[[images/multi-series chart - product sales over time.png]]
+[[images/multi-line chart - product sales over time.png]]
 
 Here is a copy of the data used to create the above example: [[financial_sample_25.csv]].  
 Here are the parameters used to define the chart:
