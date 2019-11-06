@@ -1,4 +1,11 @@
-Bitnobi has a basic reporting package to let you visualize the data resulting from running a workflow. You can add one or more chart elements to the report, resize them and position them on the page.
+Bitnobi has a basic reporting package to let you visualize the data resulting from running a workflow. You can add one or more chart elements to the report, resize them and position them on the page. 
+The menu icon in the lower right-hand corner allows you to:
+* add a new chart, 
+* save the current report contents, 
+* get general info about the report, and 
+* copy the URL for this report to the clipboard.
+
+Each chart has a title bar displaying the chart title, a properties edit button and a trash icon. Hovering over the title will pop-up a tooltip containing the description entered for that chart. 
 
 Here are the cart types currently available in the Reports canvas. Click on the Chart Type link to jump to an example:
 
