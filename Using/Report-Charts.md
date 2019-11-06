@@ -1,8 +1,8 @@
 Bitnobi has a basic reporting package to let you visualize the data resulting from running a workflow. You can add one or more chart elements to the report, resize them and position them on the page.
 
-Here are the elements available in the Reports canvas:
+Here are the cart types currently available in the Reports canvas. Click on the Chart Type link to jump to an example:
 
-| Element Type | Comments |
+| Chart Type | Comments |
 |----|----|
 | [Pie Chart](#pie-chart) | displays % of total for each category |
 | [Bar Chart](#bar-chart) | presents grouped data with rectangular bars with heights proportional to the values that they represent.|
