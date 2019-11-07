@@ -15,7 +15,7 @@ Here are the chart types currently available in the Reports canvas. Click on the
 | [Bar Chart](#bar-chart) | presents grouped data with rectangular bars with heights proportional to the values that they represent.|
 | [Tabular Chart](#tabular-chart) | displays data as a scrollable table |
 | [Map Chart](#map-chart) | uses Google Maps to display either heatmap or markers |
-| [Multi-Bar Chart](#multi-bar-chart) | traditional x-y plot |
+| [Multi-Bar Chart](#multi-bar-chart) | bar chart that groups bars based on a key field |
 | [Multi-Series Line Chart](#multi-series-line-chart) | traditional x-y plot |
 | [Text Box](#text-box) | lets the user add text descriptions, HTML links and images to the report |
 
