@@ -19,8 +19,13 @@ Here are the chart types currently available in the Reports canvas. Click on the
 | [Multi-Series Line Chart](#multi-series-line-chart) | traditional x-y plot |
 | [Text Box](#text-box) | lets the user add text descriptions, HTML links and images to the report |
 
-***
+A note on data types supported by charts:
+* the Y axis for all the bar and line charts must be numeric. 
+* Bar and Multi-Bar will allow strings on the X axis.
+* the X axis for the Multi-Series Line chart must be a date or numeric.
+* for the Map Chart the lattitude and longitude columns must be numeric.
 
+***
 
 ### Pie Chart
 
