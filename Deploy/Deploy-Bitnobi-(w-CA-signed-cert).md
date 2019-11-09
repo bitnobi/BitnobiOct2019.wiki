@@ -224,6 +224,6 @@ Now open a Chrome browser and navigate to `https://<server name>:3000`. This sho
 Note that you should not see any browser warnings about unsafe HTTPS certificates.
 
 ### 10. Create Admin User
-The first user to sign up to Bitnobi will become the `admin` user. Please sign up now and define a username and password for the admin user.# Deploy Bitnobi (CA signed cert)
+The first user to sign up to Bitnobi will become the `admin` user. Please sign up now and define a username and password for the admin user.
 
 
