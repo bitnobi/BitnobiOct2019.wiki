@@ -1,6 +1,8 @@
 Some short tutorial videos of Bitnobi can be found on:
   http://demo.bitnobi.com/videos/
 
+Note that these were recorded using the "legacy" Bitnobi UI. We will soon be creating new videos with the new Bitnobi UI.
+
 You can either stream them on your browser, or play it in VLC. To use in VLC copy one of the links below and use the "Media > Open Network Stream" dialog and paste the link into "network URL" and press "Play".
 
 * http://demo.bitnobi.com/videos/bitnobi-tutorial-1-of-4-2018-05-16.mp4
