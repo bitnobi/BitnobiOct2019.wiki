@@ -114,7 +114,7 @@ io.writeOutput(['john','2'])
 
 ## Select
 * allows filtering out columns in the data stream.
-* allows restricting which rows are passed along by creating "Where" conditions on specific columns (Field). Note that for numeric columns, it may be necessary to use the "Alter" block to cast the datatype as "Integer" or "Float" to get proper numeric comparisons (e.g. selecting rows where id < 50). For string datatype the comparison is in dictionary (lexicographic) order. String comparisons can also use the "like" operation which matches substrings.
+* allows restricting which rows are passed along by creating "Where" conditions on specific columns (fields). Note that for numeric columns, it may be necessary to use the `Alter` block to cast the datatype as "Integer" or "Float" to get proper numeric comparisons (e.g. selecting rows where id < 50). For string datatype the comparison is in dictionary (lexicographic) order. String comparisons can also use the "like" operation which matches substrings.
 
 ## Union
 * concatenates two data sets with the same schema (like SQL Union).
