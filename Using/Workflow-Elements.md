@@ -7,6 +7,7 @@ When you drag a workflow element onto the canvas and then click on it, the prope
 ### Customizing Workflow Elements
 In properties pane for each element, there is a `Customize` button. When you click on it you are then able to modify the element label and background colour. You can also change the size of the element on the canvas by grabbing a corner and dragging it.
 
+### Element Types
 Below is a summary of the element types. Clicking on the element name will jump to a detailed description.
 
 |Category|Element Name|Description|
