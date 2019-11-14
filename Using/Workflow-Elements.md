@@ -29,7 +29,7 @@ Below is a summary of the element types. Clicking on the element name will jump 
 |**Result**|| A valid workflow must have one and only one Result. |
 | |[Result](#result)|Identifies the end of the workflow. |
 
-Below is a description of each of the element types.
+Below are more details for each of the element types.
 *** 
 # Datasources
 
