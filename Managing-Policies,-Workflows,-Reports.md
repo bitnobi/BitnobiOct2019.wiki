@@ -13,7 +13,16 @@ The Bitnobi UI displays lists of Workflows, Policies and Reports that you have c
 * **Remember List Settings** - The UI will remember your setting for filtering, sorting, paging but only for your current session. Once you signout and signin again these will revert to the default settings.
 
 ### Workflow List
-In addition to the common
+In addition to the common properties, Workflow List displays properties for:
+* **Progress** - displays a progress bar for workflow execution. If a workflow has not been run, displays an empty bar.
+* **Options** - These include:
+  * `Open Canvas Editor` - opens the Workflow Canvas Editor
+  * `Rename Workflow` - allows the workflow name and description to be changed
+  * `Workflow Access Control` - allows policies to be attached to a workflow
+  * `Workflow Info` - 
+  * `Exportables` - allows setting export capabilities for the other users that use this workflow as a datasource.
+  * `Delete Workflow` - 
+
 ### Policy List
 
 ### Report List
