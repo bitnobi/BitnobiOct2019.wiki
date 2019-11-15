@@ -4,5 +4,18 @@ The Bitnobi UI displays lists of Workflows, Policies and Reports that you have c
 * **Property Select Button Row** - a user can hide/unhide list item properties (e.g. Name, Description, User ) by clicking on the corresponding item in the top row of buttons ().
 * **Filter Field** - immediately below the property select button row is the filter field. Any text that you enter here will match against the name/description/user columns and only those rows that have matching text will be displayed.
 * **Column Sort** - clicking on a column header will sort the list order based on ascending/descending/unsorted order for that column.
+* **Common Properties** - lists for Workflows, Policies and Reports will display properties for:
+  * `Name` - name assigned to the item.
+  * `Description` - description assigned to the item.
+  * `User` - the Bitnobi user that created this item.
+  * `Created` - the date and time when the item was created.
 * **Paging** - if there are a large number of list items, you can page through the list by using the arrows in the lower right hand corner. You can also change the number of items per page.
 * **Remember List Settings** - The UI will remember your setting for filtering, sorting, paging but only for your current session. Once you signout and signin again these will revert to the default settings.
+
+### Workflow List
+In addition to the common
+### Policy List
+
+### Report List
+
+
