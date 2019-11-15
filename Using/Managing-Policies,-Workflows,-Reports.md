@@ -10,7 +10,7 @@ The Bitnobi UI displays lists of Workflows, Policies and Reports that you have c
   * `User` - the Bitnobi user that created this item.
   * `Created` - the date and time when the item was created.
 * **Paging** - if there are a large number of list items, you can page through the list by using the arrows in the lower right hand corner. You can also change the number of items per page.
-* **Remember List Settings** - The UI will remember your setting for filtering, sorting, paging but only for your current session. Once you signout and signin again these will revert to the default settings.
+* **Remember List Settings** - The UI will remember your settings for filtering, sorting, paging but only for your current session. Once you signout and signin again these will revert to the default settings.
 * **Create** - button in the lower right hand corner to create a new item (Workflow, Policy or Report respectively)
 
 ### Workflow List
