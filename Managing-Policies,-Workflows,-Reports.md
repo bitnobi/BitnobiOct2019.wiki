@@ -11,6 +11,7 @@ The Bitnobi UI displays lists of Workflows, Policies and Reports that you have c
   * `Created` - the date and time when the item was created.
 * **Paging** - if there are a large number of list items, you can page through the list by using the arrows in the lower right hand corner. You can also change the number of items per page.
 * **Remember List Settings** - The UI will remember your setting for filtering, sorting, paging but only for your current session. Once you signout and signin again these will revert to the default settings.
+* **Create** - button in the lower right hand corner to create a new item (Workflow, Policy or Report respectively)
 
 ### Workflow List
 In addition to the common properties, Workflow List displays properties for:
@@ -24,7 +25,17 @@ In addition to the common properties, Workflow List displays properties for:
   * `Delete Workflow` - 
 
 ### Policy List
+In addition to the common properties, Policy List displays properties for:
+* **Options** - These include:
+  * `Edit Policy` - opens the Policy Editor
+  * `Policy Info` - 
+  * `Delete Policy` - 
 
 ### Report List
-
+In addition to the common properties, Report List displays properties for:
+* **Options** - These include:
+  * `Open Report Canvas Editor` - opens the Report Canvas Editor
+  * `Rename Report` - allows the report name and description to be changed
+  * `Report Info` - 
+  * `Delete Report` - 
 
