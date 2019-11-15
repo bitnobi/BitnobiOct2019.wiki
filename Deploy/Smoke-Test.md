@@ -51,7 +51,7 @@ This set of tests should be run after Bitnobi is deployed to a new server to ver
 
 ### 10. Perform a Backup and Restore
 * SSH to the server running Bitnobi.
-* attach to the Bitnobi container and halt all Bitnobi processes with `pm2 delete all` but stay attached to the container and stay in directory /home/Bitnobi-V1.
+* attach to the `bitnobi-be` container and halt all Bitnobi processes with `pm2 delete all` but stay attached to the container and stay in directory /home/Bitnobi-V1.
 * run `./bitnobiBackup.sh`. This will create a new sub-directory under "/home/Bitnobi-V1/backup" and use the current date and time in the subdirectory name.
 * run `exit` to stop the container and return to host OS.
 * remove the docker container with `docker rm demo.bitnobi.com:5043/bitnobi-xxx-2019-pilot`
