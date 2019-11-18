@@ -46,22 +46,21 @@ Here are the parameters used to define the chart:
 
 ***
 
-### Multi-Series Line Chart
+### Line Chart
 
-[[images/multi-series line chart - music sales by media type by date.png]]
+[[images/line chart - music sales by date.png]]
 
 Here is a copy of the data used to create the above example: [[music_industry_time_series.csv]].  
 Here are the parameters used to define the chart:
 
 | Chart parameter| Parameter description | Data column or value used in example|
 |----|----|----|
-|Select Key Field| data column to use for grouping data. A line with a different colour is generated for each group  | Media |
+
 |Select X Field | data column to use on horizontal axis.  | Year|
 |Select X axis datatype field| data type for horizontal axis. Can be either Date or Number. |Date |
 |Enter X Axis Label | label string for X axis | "Date" |
 |Select Y Field | data column to used for vertical axis. Must be numeric |Market Share |
 |Enter Y Axis Label | label string for X axis | "Market Share Percentage" |
-|Metric  | how to aggregate data if there are multiple values for the same X coordinate. can be Sum, Mean or Count | Mean|
 
 ***
 
