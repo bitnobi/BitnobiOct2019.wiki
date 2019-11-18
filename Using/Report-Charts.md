@@ -135,6 +135,17 @@ Here are the parameters used to define the chart:
 |Metric  | how to aggregate data if there are multiple values for the same X coordinate. can be Sum, Mean or Count | Mean|
 
 ***
+### Pie Chart
+
+[[images/pie chart - movies by genre.png]]
+
+Here is a copy of the data used to create the above example: [[movies_data.csv]].  
+Here are the parameters used to define the chart:
+
+| Chart parameter| Parameter description | Data column or value used in example|
+|----|----|----|
+| | |
+***
 
 ### Tabular Chart
 
