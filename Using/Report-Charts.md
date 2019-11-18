@@ -46,26 +46,41 @@ Here are the parameters used to define the chart:
 
 ***
 
-### Pie Chart
+### Multi-Series Line Chart
 
-[[images/pie chart - movies by genre.png]]
+[[images/multi-series line chart - music sales by media type by date.png]]
 
-Here is a copy of the data used to create the above example: [[movies_data.csv]].  
+Here is a copy of the data used to create the above example: [[music_industry_time_series.csv]].  
 Here are the parameters used to define the chart:
 
 | Chart parameter| Parameter description | Data column or value used in example|
 |----|----|----|
-|Group By: | data column to use for grouping. Number of data points are counted and displayed as a percentage of total. | Genre |
+|Select Key Field| data column to use for grouping data. A line with a different colour is generated for each group  | Media |
+|Select X Field | data column to use on horizontal axis.  | Year|
+|Select X axis datatype field| data type for horizontal axis. Can be either Date or Number. |Date |
+|Enter X Axis Label | label string for X axis | "Date" |
+|Select Y Field | data column to used for vertical axis. Must be numeric |Market Share |
+|Enter Y Axis Label | label string for X axis | "Market Share Percentage" |
+|Metric  | how to aggregate data if there are multiple values for the same X coordinate. can be Sum, Mean or Count | Mean|
 
 ***
 
-### Tabular Chart
+### Line Chart
 
-[[images/tabular chart - movie box office receipts.png]]
+[[images/line chart - music sales by date.png]]
 
-Here is a copy of the data used to create the above example: [[movies_data.csv]].  
-To minimize browser memory usage, this chart fetches a maximum of 1000 rows from the data source. 
-It is possible to "page" through the entire data source using the arrow keys at the bottom of the chart.
+Here is a copy of the data used to create the above example: [[music_industry_time_series.csv]].  
+Here are the parameters used to define the chart:
+
+| Chart parameter| Parameter description | Data column or value used in example|
+|----|----|----|
+|Select Key Field| data column to use for grouping data. A line with a different colour is generated for each group  | Media |
+|Select X Field | data column to use on horizontal axis.  | Year|
+|Select X axis datatype field| data type for horizontal axis. Can be either Date or Number. |Date |
+|Enter X Axis Label | label string for X axis | "Date" |
+|Select Y Field | data column to used for vertical axis. Must be numeric |Market Share |
+|Enter Y Axis Label | label string for X axis | "Market Share Percentage" |
+
 ***
 
 ### Map Chart
@@ -119,6 +134,15 @@ Here are the parameters used to define the chart:
 |Enter Y Axis Label | label string for X axis | "Market Share Percentage" |
 |Metric  | how to aggregate data if there are multiple values for the same X coordinate. can be Sum, Mean or Count | Mean|
 
+***
+
+### Tabular Chart
+
+[[images/tabular chart - movie box office receipts.png]]
+
+Here is a copy of the data used to create the above example: [[movies_data.csv]].  
+To minimize browser memory usage, this chart fetches a maximum of 1000 rows from the data source. 
+It is possible to "page" through the entire data source using the arrow keys at the bottom of the chart.
 ***
 
 ### Text Box
