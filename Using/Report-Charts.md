@@ -48,9 +48,10 @@ Here are the parameters used to define the chart:
 
 ### Line Chart
 
-[[images/line chart - music sales by date.png]]
+[[images/line chart - CD market share.png]]
 
-Here is a copy of the data used to create the above example: [[music_industry_time_series.csv]].  
+The data used to create the above example started by importing [[music_industry_time_series.csv]] then 
+doing a `Select where Media = CD`.
 Here are the parameters used to define the chart:
 
 | Chart parameter| Parameter description | Data column or value used in example|
