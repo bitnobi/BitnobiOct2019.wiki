@@ -11,12 +11,14 @@ Here are the chart types currently available in the Reports canvas. Click on the
 
 | Chart Type | Comments |
 |----|----|
-| [Pie Chart](#pie-chart) | displays % of total for each category |
 | [Bar Chart](#bar-chart) | presents grouped data with rectangular bars with heights proportional to the values that they represent.|
-| [Tabular Chart](#tabular-chart) | displays data as a scrollable table |
+| [Line Chart](#line-chart) | traditional x-y plot |
 | [Map Chart](#map-chart) | uses Google Maps to display either heatmap or markers |
 | [Multi-Bar Chart](#multi-bar-chart) | bar chart that groups bars based on a key field |
-| [Multi-Series Line Chart](#multi-series-line-chart) | traditional x-y plot |
+| [Multi-Series Line Chart](#multi-series-line-chart) | traditional x-y plot with multiple lines based on key field |
+| [Pie Chart](#pie-chart) | displays % of total for each category |
+| [Scatter Plot Chart](#tabular-chart) | displays data as bubbles on an x-y axis |
+| [Tabular Chart](#tabular-chart) | displays data as a scrollable table |
 | [Text Box](#text-box) | lets the user add text descriptions, HTML links and images to the report |
 
 A note on data types supported by charts:
@@ -24,19 +26,6 @@ A note on data types supported by charts:
 * Bar and Multi-Bar will allow strings on the X axis.
 * the X axis for the Multi-Series Line chart must be a date or numeric.
 * for the Map Chart the lattitude and longitude columns must be numeric.
-
-***
-
-### Pie Chart
-
-[[images/pie chart - movies by genre.png]]
-
-Here is a copy of the data used to create the above example: [[movies_data.csv]].  
-Here are the parameters used to define the chart:
-
-| Chart parameter| Parameter description | Data column or value used in example|
-|----|----|----|
-|Group By: | data column to use for grouping. Number of data points are counted and displayed as a percentage of total. | Genre |
 
 ***
 
@@ -54,6 +43,19 @@ Here are the parameters used to define the chart:
 | Select Y Field | data column to used for vertical axis. Must be numeric | Box Office (millions) |
 | Enter Y Axis Label | label for Y axis | "Box Office (million $)" |
 | Select Metric Field |how to aggregate Y data if there are multiple values for the same X value. can be sum, mean or count | sum |
+
+***
+
+### Pie Chart
+
+[[images/pie chart - movies by genre.png]]
+
+Here is a copy of the data used to create the above example: [[movies_data.csv]].  
+Here are the parameters used to define the chart:
+
+| Chart parameter| Parameter description | Data column or value used in example|
+|----|----|----|
+|Group By: | data column to use for grouping. Number of data points are counted and displayed as a percentage of total. | Genre |
 
 ***
 
