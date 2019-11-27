@@ -116,7 +116,7 @@ io.writeOutput(['john','2'])
 ## Select
 * allows filtering out columns in the data stream.
 * allows restricting which rows are passed along by creating "Where" conditions on specific columns (fields). Note that for numeric columns, it may be necessary to use the `Alter` block to cast the datatype as "Integer" or "Float" to get proper numeric comparisons (e.g. selecting rows where id < 50). For string datatype the comparison is in dictionary (lexicographic) order. String comparisons can also use the "like" operation which matches substrings.
-* date and datetime are treated as strings so you can select date ranges by using lexigraphic ">", "<" or "like" conditions. For example if the date is in `YYYY-MM-DD hh:mm:ss` format then we can select the records for November by creating Where conditions for "< 2019-12" and "> 2019-10" or by using "like 2019-11".
+* date and datetime datatypes are treated as strings so you can select date ranges by using lexicographic ">", "<" or "like" conditions. For example if the date is in `YYYY-MM-DD hh:mm:ss` format then we can select the records for November by creating Where conditions for "< 2019-12" and "> 2019-10" or by using "like 2019-11".
 
 ## Union
 * concatenates two data sets with the same schema (like SQL Union).
